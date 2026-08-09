@@ -1,17 +1,20 @@
-FROM composer:2 AS dependencies
+FROM php:8.3-apache AS base
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libicu-dev libonig-dev unzip \
+    && docker-php-ext-install intl mbstring pdo_mysql \
+    && a2enmod rewrite \
+    && rm -rf /var/lib/apt/lists/*
+
+FROM base AS dependencies
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app
-
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
 
-FROM php:8.3-apache
-
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends libicu-dev \
-    && docker-php-ext-install intl pdo_mysql \
-    && a2enmod rewrite \
-    && rm -rf /var/lib/apt/lists/*
+FROM base
 
 COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
 
