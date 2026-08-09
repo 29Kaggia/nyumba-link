@@ -1,12 +1,8 @@
-FROM php:8.3-apache AS base
+FROM php:8.3-cli AS base
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libicu-dev libonig-dev unzip \
     && docker-php-ext-install intl mbstring pdo_mysql \
-    && a2enmod rewrite \
-    && (a2dismod mpm_event || true) \
-    && (a2dismod mpm_worker || true) \
-    && a2enmod mpm_prefork \
     && rm -rf /var/lib/apt/lists/*
 
 FROM base AS dependencies
@@ -19,8 +15,6 @@ RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoload
 
 FROM base
 
-COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
-
 WORKDIR /var/www/html
 COPY . .
 COPY --from=dependencies /app/vendor ./vendor
@@ -28,6 +22,6 @@ COPY --from=dependencies /app/vendor ./vendor
 RUN mkdir -p logs tmp webroot/img/listings \
     && chown -R www-data:www-data logs tmp webroot/img
 
-EXPOSE 80
+EXPOSE 8080
 
-CMD ["apache2-foreground"]
+CMD ["sh", "-c", "php -S 0.0.0.0:${PORT:-8080} -t webroot webroot/index.php"]
