@@ -4,6 +4,9 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libicu-dev libonig-dev unzip \
     && docker-php-ext-install intl mbstring pdo_mysql \
     && a2enmod rewrite \
+    && (a2dismod mpm_event || true) \
+    && (a2dismod mpm_worker || true) \
+    && a2enmod mpm_prefork \
     && rm -rf /var/lib/apt/lists/*
 
 FROM base AS dependencies
