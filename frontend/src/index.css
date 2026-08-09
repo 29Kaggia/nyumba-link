@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  /* Deep blue surfaces with light-blue actions and highlights. */
+  --color-slate-900: #061b33;
+  --color-slate-800: #0b2a4a;
+  --color-slate-700: #16466f;
+  --color-slate-600: #2a638f;
+  --color-slate-500: #5f95bd;
+  --color-slate-400: #a8cce6;
+  --color-slate-300: #cce5f5;
+  --color-slate-200: #e5f3fb;
+
+  /* Retains existing utility classes while applying the new blue brand. */
+  --color-emerald-950: #041b30;
+  --color-emerald-900: #09395e;
+  --color-emerald-600: #147bb8;
+  --color-emerald-500: #1d9bdd;
+  --color-emerald-400: #63c8f1;
+  --color-emerald-300: #98ddf6;
+  --color-emerald-200: #c5edfb;
+  --color-emerald-100: #e4f7fe;
+
+  --color-blue-400: #63c8f1;
+}
