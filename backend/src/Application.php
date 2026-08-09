@@ -74,7 +74,7 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
 
     // JWT authenticator — checks Authorization: Bearer <token> header
     $service->loadAuthenticator('Authentication.Jwt', [
-        'secretKey' => 'change_this_to_a_long_random_secret_key',
+        'secretKey' => env('JWT_SECRET', 'change_this_to_a_long_random_secret_key'),
         'algorithm' => 'HS256',
         'returnPayload' => true,
     ]);

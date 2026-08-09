@@ -288,6 +288,11 @@ return [
         'default' => [
             'className' => Connection::class,
             'driver' => Mysql::class,
+            'host' => env('MYSQLHOST', 'localhost'),
+            'port' => env('MYSQLPORT', null),
+            'username' => env('MYSQLUSER', null),
+            'password' => env('MYSQLPASSWORD', null),
+            'database' => env('MYSQLDATABASE', null),
             'persistent' => false,
             'timezone' => 'UTC',
 

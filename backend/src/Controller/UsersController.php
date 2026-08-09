@@ -35,7 +35,7 @@ public function beforeFilter(\Cake\Event\EventInterface $event): void
             'exp' => time() + 60 * 60 * 24, // 24 hour expiry
         ];
 
-        $token = \Firebase\JWT\JWT::encode($payload, 'change_this_to_a_long_random_secret_key', 'HS256');
+        $token = \Firebase\JWT\JWT::encode($payload, env('JWT_SECRET', 'change_this_to_a_long_random_secret_key'), 'HS256');
 
         $this->set([
             'success' => true,

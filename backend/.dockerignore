@@ -1,0 +1,6 @@
+.git
+.env
+config/app_local.php
+logs
+tmp
+vendor
