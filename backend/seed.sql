@@ -37,11 +37,11 @@ INSERT INTO listings (title, description, price, listing_type, property_type, be
 -- LISTING IMAGES (sample images for first 5 listings)
 -- ==========================
 INSERT INTO listing_images (listing_id, image_path, is_primary, created) VALUES
-(1, '/images/listings/kilimani-1.jpg', 1, NOW()),
-(2, '/images/listings/southb-1.jpg', 1, NOW()),
-(3, '/images/listings/karen-1.jpg', 1, NOW()),
-(4, '/images/listings/lavington-1.jpg', 1, NOW()),
-(5, '/images/listings/westlands-1.jpg', 1, NOW());
+(1, 'img/listings/1786115531_malcolm-shadrach-_r80LCluvVM-unsplash.jpg', 1, NOW()),
+(2, 'img/listings/1786106307_2025-11-06.png', 1, NOW()),
+(3, 'img/listings/1786116452_pexels-lwhphoto-18153132.jpg', 1, NOW()),
+(4, 'img/listings/1786116911_pexels-phat-tr-ng-1662052981-38035093.jpg', 1, NOW()),
+(5, 'img/listings/1786114620_marlene-celine-nordvik-5q1KnUjtjaM-unsplash.jpg', 1, NOW());
 
 -- ==========================
 -- FAVORITES (sample, for testing)

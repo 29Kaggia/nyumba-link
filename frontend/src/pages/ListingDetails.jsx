@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import api from '../api/axios'
 import { IconHeart, IconBed, IconBath, IconRuler, IconArrowLeft, IconArrowRight, IconMail, IconHome } from '../components/Icons'
 
-const apiBaseUrl = 'http://localhost:8765'
+const apiBaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:8765'
 
 const getImageUrl = (path) => {
   if (!path) return null
