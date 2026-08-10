@@ -86,7 +86,7 @@ class ListingsController extends AppController
             return;
         }
 
-        $uploadDir = WWW_ROOT . 'img' . DS . 'listings' . DS;
+        $uploadDir = WWW_ROOT . 'uploads' . DS . 'listings' . DS;
         if (!is_dir($uploadDir) && !mkdir($uploadDir, 0755, true) && !is_dir($uploadDir)) {
             return;
         }
@@ -109,7 +109,7 @@ class ListingsController extends AppController
                 continue;
             }
 
-            $filename = time() . '_' . preg_replace('/[^A-Za-z0-9_.-]/', '_', $uploadedFile->getClientFilename());
+            $filename = bin2hex(random_bytes(16)) . '_' . preg_replace('/[^A-Za-z0-9_.-]/', '_', $uploadedFile->getClientFilename());
             $target = $uploadDir . $filename;
 
             try {
@@ -120,7 +120,7 @@ class ListingsController extends AppController
 
             $imageEntity = $this->Listings->ListingImages->newEntity([
                 'listing_id' => $listing->id,
-                'image_path' => 'img/listings/' . $filename,
+                'image_path' => 'uploads/listings/' . $filename,
                 'is_primary' => !$hasPrimary && !$primaryAssigned
                     && ($primaryImageIndex === null || $primaryImageIndex === $index),
             ]);

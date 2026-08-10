@@ -68,6 +68,10 @@ function ListingDetails() {
     setSelectedImageIndex(0)
   }, [listing?.id])
 
+  useEffect(() => {
+    setImageUnavailable(false)
+  }, [selectedImageIndex, listing?.id])
+
   if (loadError) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-900 text-slate-300">

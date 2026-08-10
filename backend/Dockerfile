@@ -19,8 +19,8 @@ WORKDIR /var/www/html
 COPY . .
 COPY --from=dependencies /app/vendor ./vendor
 
-RUN mkdir -p logs tmp webroot/img/listings \
-    && chown -R www-data:www-data logs tmp webroot/img
+RUN mkdir -p logs tmp webroot/img/listings webroot/uploads/listings \
+    && chown -R www-data:www-data logs tmp webroot/img webroot/uploads
 
 EXPOSE 8080
 
