@@ -34,14 +34,24 @@ INSERT INTO listings (title, description, price, listing_type, property_type, be
 ('Studio in Parklands', 'Furnished studio with one bathroom on Parklands Road. The 400 sq ft unit is near Aga Khan Hospital.', 32000.00, 'rent', 'studio', 0, 1, 400, 'Parklands', 'Nairobi', 'Parklands Rd', -1.2626, 36.8172, 'taken', 1, NOW(), NOW());
 
 -- ==========================
--- LISTING IMAGES (sample images for first 5 listings)
+-- LISTING IMAGES (one primary image for every seeded listing)
 -- ==========================
 INSERT INTO listing_images (listing_id, image_path, is_primary, created) VALUES
 (1, 'img/listings/1786115531_malcolm-shadrach-_r80LCluvVM-unsplash.jpg', 1, NOW()),
 (2, 'img/listings/1786106307_2025-11-06.png', 1, NOW()),
 (3, 'img/listings/1786116452_pexels-lwhphoto-18153132.jpg', 1, NOW()),
 (4, 'img/listings/1786116911_pexels-phat-tr-ng-1662052981-38035093.jpg', 1, NOW()),
-(5, 'img/listings/1786114620_marlene-celine-nordvik-5q1KnUjtjaM-unsplash.jpg', 1, NOW());
+(5, 'img/listings/1786114620_marlene-celine-nordvik-5q1KnUjtjaM-unsplash.jpg', 1, NOW()),
+(6, 'img/listings/1786113421_mika-baumeister-PL7K02i4s9g-unsplash.jpg', 1, NOW()),
+(7, 'img/listings/1786113481_pierre-chatel-innocenti-gxyeia7Syuk-unsplash.jpg', 1, NOW()),
+(8, 'img/listings/1786114432_isaac-quesada-s34TlUTPIf4-unsplash.jpg', 1, NOW()),
+(9, 'img/listings/1786115850_malcolm-shadrach-_r80LCluvVM-unsplash.jpg', 1, NOW()),
+(10, 'img/listings/1786116483_pexels-lwhphoto-18153132.jpg', 1, NOW()),
+(11, 'img/listings/1786116499_pexels-kimsanxw-46102905-17550172.jpg', 1, NOW()),
+(12, 'img/listings/1786116695_pexels-akram-bouchar-106103116-10357202.jpg', 1, NOW()),
+(13, 'img/listings/1786116713_pexels-mahmoud-zakariya-2154822140-34604972.jpg', 1, NOW()),
+(14, 'img/listings/1786116748_pexels-dirar-2151182219-33308568.jpg', 1, NOW()),
+(15, 'img/listings/1786281066_pexels-tubarones-15407615.jpg', 1, NOW());
 
 -- ==========================
 -- FAVORITES (sample, for testing)

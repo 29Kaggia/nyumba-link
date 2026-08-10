@@ -52,7 +52,9 @@ class ListingsTable extends Table
         $this->belongsTo('Admins', [
             'foreignKey' => 'admin_id',
             'className' => 'Users',
-            'joinType' => 'INNER',
+            // Public listings must remain visible even when the account that
+            // originally created one has been removed.
+            'joinType' => 'LEFT',
         ]);
         $this->hasMany('Favorites', [
             'foreignKey' => 'listing_id',
