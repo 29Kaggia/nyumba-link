@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import api from '../api/axios'
 
@@ -12,6 +12,23 @@ function AdminOwnerForm() {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [owners, setOwners] = useState([])
+  const [loadingOwners, setLoadingOwners] = useState(true)
+
+  const loadOwners = async () => {
+    try {
+      const { data } = await api.get('/users/owners')
+      setOwners(data.owners || [])
+    } catch (requestError) {
+      setError(requestError.response?.data?.message || 'Unable to load owner accounts.')
+    } finally {
+      setLoadingOwners(false)
+    }
+  }
+
+  useEffect(() => {
+    loadOwners()
+  }, [])
 
   const handleChange = (event) => {
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }))
@@ -33,6 +50,7 @@ function AdminOwnerForm() {
       if (response.data?.success) {
         setMessage('Owner account created successfully.')
         setForm({ name: '', email: '', phone: '', password: '' })
+        loadOwners()
       }
     } catch (requestError) {
       setError(requestError.response?.data?.message || 'Unable to create owner account.')
@@ -84,6 +102,29 @@ function AdminOwnerForm() {
           {submitting ? 'Creating…' : 'Create owner'}
         </button>
       </form>
+
+      <section className="mt-8 max-w-2xl rounded-2xl border border-slate-700 bg-slate-800 shadow-xl shadow-black/20">
+        <div className="border-b border-slate-700 p-6">
+          <h2 className="text-xl font-semibold text-white">Owner accounts</h2>
+          <p className="mt-1 text-sm text-slate-400">{owners.length} owner{owners.length === 1 ? '' : 's'} can manage listings.</p>
+        </div>
+
+        {loadingOwners ? (
+          <p className="p-6 text-slate-400">Loading owners…</p>
+        ) : owners.length === 0 ? (
+          <p className="p-6 text-slate-400">No owner accounts yet.</p>
+        ) : (
+          <ul className="divide-y divide-slate-700">
+            {owners.map((owner) => (
+              <li key={owner.id} className="p-5">
+                <p className="font-semibold text-white">{owner.name}</p>
+                <p className="mt-1 break-words text-sm text-slate-300">{owner.email}</p>
+                {owner.phone && <p className="mt-1 text-sm text-slate-400">{owner.phone}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   )
 }

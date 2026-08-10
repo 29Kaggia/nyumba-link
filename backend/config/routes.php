@@ -54,6 +54,7 @@ return function (RouteBuilder $routes): void {
     $builder->connect('/', ['controller' => 'Listings', 'action' => 'index', '_method' => 'GET']);
     $builder->connect('/users/login', ['controller' => 'Users', 'action' => 'login', '_method' => 'POST']);
     $builder->connect('/users/signup', ['controller' => 'Users', 'action' => 'signup', '_method' => 'POST']);
+    $builder->connect('/users/owners', ['controller' => 'Users', 'action' => 'owners', '_method' => 'GET']);
     $builder->connect('/users/profile', ['controller' => 'Users', 'action' => 'profile']);
     $builder->connect('/listings/owner-dashboard', ['controller' => 'Listings', 'action' => 'ownerDashboard', '_method' => 'GET']);
     $builder->resources('Users');

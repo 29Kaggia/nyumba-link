@@ -119,6 +119,30 @@ public function signup()
     }
 
     /**
+     * List owner accounts for administrators.
+     */
+    public function owners()
+    {
+        $identity = $this->Authentication->getIdentity();
+        if (!$identity || (string)$identity->role !== 'admin') {
+            $this->response = $this->response->withStatus(403);
+            $this->set(['message' => 'Only administrators can view owner accounts.']);
+            $this->viewBuilder()->setOption('serialize', ['message']);
+
+            return $this->response;
+        }
+
+        $owners = $this->Users->find()
+            ->select(['id', 'name', 'email', 'phone', 'role', 'created'])
+            ->where(['Users.role' => 'owner'])
+            ->orderByAsc('Users.name')
+            ->all();
+
+        $this->set(compact('owners'));
+        $this->viewBuilder()->setOption('serialize', ['owners']);
+    }
+
+    /**
      * View method
      *
      * @param string|null $id User id.
