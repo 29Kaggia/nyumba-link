@@ -196,7 +196,7 @@ function ListingForm() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 p-8 text-white">
+    <div className="min-h-screen bg-slate-900 p-5 text-white sm:p-8">
       <h1 className="text-3xl font-bold text-emerald-400 mb-6">
         {isEdit ? 'Edit Listing' : isOwner ? 'Add Your Listing' : 'Add New Listing'}
       </h1>
@@ -217,7 +217,7 @@ function ListingForm() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid gap-4 sm:grid-cols-2">
           <input name="price" type="number" value={form.price} onChange={handleChange} placeholder="Price (KES)"
             className="p-3 rounded-lg bg-slate-800 border border-slate-700" required />
 
@@ -234,7 +234,7 @@ function ListingForm() {
           </p>
         )}
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid gap-4 sm:grid-cols-2">
           <select name="property_type" value={form.property_type} onChange={handleChange}
             className="p-3 rounded-lg bg-slate-800 border border-slate-700">
             <option value="apartment">Apartment</option>
@@ -250,7 +250,7 @@ function ListingForm() {
           </select>
         </div>
 
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid gap-4 sm:grid-cols-3">
           <input name="bedrooms" type="number" value={form.bedrooms} onChange={handleChange} placeholder="Bedrooms"
             className="p-3 rounded-lg bg-slate-800 border border-slate-700" />
           <input name="bathrooms" type="number" value={form.bathrooms} onChange={handleChange} placeholder="Bathrooms"
@@ -265,7 +265,7 @@ function ListingForm() {
         <input name="address" value={form.address || ''} onChange={handleChange} placeholder="Address"
           className="w-full p-3 rounded-lg bg-slate-800 border border-slate-700" />
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid gap-4 sm:grid-cols-2">
           <input name="latitude" type="number" step="any" value={form.latitude || ''} onChange={handleChange} placeholder="Latitude"
             className="p-3 rounded-lg bg-slate-800 border border-slate-700" />
           <input name="longitude" type="number" step="any" value={form.longitude || ''} onChange={handleChange} placeholder="Longitude"
@@ -292,7 +292,7 @@ function ListingForm() {
             <div className="mb-3 flex items-center justify-between">
               <p className="text-sm font-semibold text-white">Existing listing photos</p>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid gap-3 sm:grid-cols-2">
               {existingImages.map((image) => (
                 <div key={image.id} className="overflow-hidden rounded-2xl border border-slate-700 bg-slate-900">
                   <img src={getImageUrl(image.image_path)} alt={`Listing image ${image.id}`} className="h-32 w-full object-cover" />
@@ -312,7 +312,7 @@ function ListingForm() {
         {newImages.length > 0 && (
           <div className="rounded-2xl border border-slate-700 bg-slate-800 p-4">
             <p className="mb-3 text-sm font-semibold text-white">New photos — choose the primary image</p>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-3">
               {newImages.map((image, index) => (
                 <button key={image.previewUrl} type="button" onClick={() => setPrimaryImageIndex(index)} className={`overflow-hidden rounded-2xl border text-left ${primaryImageIndex === index ? 'border-emerald-400 ring-2 ring-emerald-400/30' : 'border-slate-700'}`}>
                   <img src={image.previewUrl} alt={`New upload ${index + 1}`} className="h-28 w-full object-cover" />

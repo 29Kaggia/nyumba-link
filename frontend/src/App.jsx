@@ -51,24 +51,43 @@ function Navigation() {
 
   if (pathname === '/' && !user) {
     return (
-      <nav className="sticky top-4 z-20 mx-4 mt-4 flex items-center justify-between rounded-full bg-slate-800/90 px-6 py-3 shadow-lg shadow-black/20 backdrop-blur md:mx-8">
-        <NavLink to="/" className="flex items-center gap-2 text-lg font-bold text-white">
+      <nav className="sticky top-4 z-20 mx-3 mt-3 flex items-center justify-between rounded-full bg-slate-800/90 px-3 py-3 shadow-lg shadow-black/20 backdrop-blur sm:mx-4 sm:px-6 md:mx-8">
+        <NavLink to="/" className="flex shrink-0 items-center gap-2 text-base font-bold text-white sm:text-lg">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-white">
             <IconHome className="h-4 w-4" />
           </span>
           Nyumba Link <span className="hidden text-slate-400 sm:inline">Nairobi</span>
         </NavLink>
-        <div className="flex gap-2">
-          <NavLink to="/login" className="rounded-full border border-slate-600 px-5 py-2 text-sm font-medium text-slate-200 hover:border-emerald-400 hover:text-emerald-300">Login</NavLink>
-          <NavLink to="/signup" className="rounded-full bg-emerald-500 px-5 py-2 text-sm font-medium text-white hover:bg-emerald-600">Sign up</NavLink>
+        <div className="flex shrink-0 gap-2">
+          <NavLink to="/login" className="rounded-full border border-slate-600 px-3 py-2 text-sm font-medium text-slate-200 hover:border-emerald-400 hover:text-emerald-300 sm:px-5">Login</NavLink>
+          <NavLink to="/signup" className="rounded-full bg-emerald-500 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-600 sm:px-5">Sign up</NavLink>
         </div>
       </nav>
     )
   }
 
   return (
-    <aside className="fixed inset-y-4 left-4 z-10 flex w-60 flex-col rounded-2xl border border-slate-700/60 bg-slate-800/90 p-5 shadow-xl shadow-black/20 backdrop-blur">
-      <NavLink to="/" className="mb-10 flex items-center gap-2">
+    <>
+      <nav className="sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b border-slate-700 bg-slate-800/95 px-4 py-3 shadow-lg shadow-black/20 backdrop-blur md:hidden">
+        <NavLink to="/" aria-label="Home" className="mr-auto flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500 text-white">
+          <IconHome className="h-4 w-4" />
+        </NavLink>
+        {user?.role !== 'owner' && <NavLink to="/listings" className={linkClass}>Listings</NavLink>}
+        {user?.role === 'admin' && <NavLink to="/admin" className={linkClass}>Admin</NavLink>}
+        {user?.role === 'admin' && <NavLink to="/admin/owners" className={linkClass}>Owners</NavLink>}
+        {user?.role === 'owner' && <NavLink to="/owner-dashboard" className={linkClass}>My listings</NavLink>}
+        {user?.role === 'owner' && <NavLink to="/owner-profile" className={linkClass}>Profile</NavLink>}
+        {user?.role === 'tenant' && <NavLink to="/favorites" className={linkClass}>Favorites</NavLink>}
+        {user?.role === 'tenant' && <NavLink to="/viewing-requests" className={linkClass}>Viewings</NavLink>}
+        {user ? (
+          <button onClick={logout} className="rounded-full border border-slate-600 px-3 py-2 text-sm font-medium text-slate-200 hover:border-red-400 hover:text-red-300">Logout</button>
+        ) : (
+          <NavLink to="/login" className={linkClass}>Login</NavLink>
+        )}
+      </nav>
+
+      <aside className="fixed inset-y-4 left-4 z-10 hidden w-60 flex-col rounded-2xl border border-slate-700/60 bg-slate-800/90 p-5 shadow-xl shadow-black/20 backdrop-blur md:flex">
+        <NavLink to="/" className="mb-10 flex items-center gap-2">
         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500 text-white">
           <IconHome className="h-4 w-4" />
         </span>
@@ -103,7 +122,8 @@ function Navigation() {
           </div>
         )}
       </div>
-    </aside>
+      </aside>
+    </>
   )
 }
 
@@ -115,7 +135,7 @@ function AppContent() {
     <>
       <Navigation />
 
-      <div className={pathname === '/' && !user ? 'min-h-screen' : 'ml-4 min-h-screen pl-64 pr-4'}>
+      <div className={pathname === '/' && !user ? 'min-h-screen min-w-0' : 'min-h-screen min-w-0 md:ml-4 md:pl-64 md:pr-4'}>
         <Routes>
           <Route path="/listings" element={<Listings />} />
           <Route path="/" element={<Home />} />
